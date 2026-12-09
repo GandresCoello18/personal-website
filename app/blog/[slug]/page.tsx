@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { BlogLayout } from "@/components/BlogLayout"
 import { getBreadcrumbJsonLd, getPersonAuthorJsonLd } from "@/lib/json-ld"
+import { DEVFEST_POST_SLUG, getDevFestEventJsonLd, getDevFestPostRelations } from "@/lib/events"
 import { getAllSlugs, getPostBySlug } from "@/lib/mdx"
 import { absoluteUrl, getSiteUrl } from "@/lib/site"
 
@@ -75,7 +76,9 @@ export default async function BlogPostPage({ params }: PageProps) {
       "@id": postUrl,
     },
     image: coverImage,
+    ...(meta.slug === DEVFEST_POST_SLUG ? getDevFestPostRelations() : {}),
   }
+  const eventJsonLd = meta.slug === DEVFEST_POST_SLUG ? getDevFestEventJsonLd() : null
 
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
     { name: "Inicio", path: "/" },
@@ -89,6 +92,12 @@ export default async function BlogPostPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
+      {eventJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
+        />
+      ) : null}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}

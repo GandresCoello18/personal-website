@@ -7,17 +7,23 @@ import { BlogSection } from "@/components/blog-section"
 import { VideosSection } from "@/components/videos-section"
 import { CTA } from "@/components/cta"
 import { Footer } from "@/components/footer"
+import { getDevFestEventJsonLd } from "@/lib/events"
 import { getWebSiteJsonLd } from "@/lib/json-ld"
 import { MAIN_CONTENT_ID } from "@/lib/nav"
 
 export default function Home() {
   const webSiteJsonLd = getWebSiteJsonLd()
+  const eventJsonLd = getDevFestEventJsonLd()
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
       />
       <Header />
       <main id={MAIN_CONTENT_ID} className="min-h-screen bg-background">

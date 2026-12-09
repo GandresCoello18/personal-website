@@ -12,6 +12,7 @@ Trabaja en DevLokos. En paralelo es Backend y DevOps Lead de Meniuz (part-time).
 - https://andrescoellog.com/blog
 - https://andrescoellog.com/videos
 - https://andrescoellog.com/mentoria
+- https://andrescoellog.com/feed.xml (feed RSS del blog)
 - https://andrescoellog.com/pdf/Andres_Coello_Goyes_full_stack_developer_2026.pdf
 
 ## Perfiles

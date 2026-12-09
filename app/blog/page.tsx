@@ -1,23 +1,14 @@
 import type { Metadata } from "next"
 import { BlogCard } from "@/components/BlogCard"
 import { getAllPosts } from "@/lib/mdx"
-import { getSiteUrl } from "@/lib/site"
+import { buildPageMetadata } from "@/lib/seo"
 
-const siteUrl = getSiteUrl()
-
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Blog",
+  shareTitle: "Blog | Andrés Coello Goyes",
   description: "Artículos sobre desarrollo web, Next.js, APIs y buenas prácticas de software.",
-  alternates: {
-    canonical: "/blog",
-  },
-  openGraph: {
-    title: "Blog | Andrés Coello Goyes",
-    description: "Artículos sobre desarrollo web, Next.js, APIs y buenas prácticas de software.",
-    url: `${siteUrl}/blog`,
-    type: "website",
-  },
-}
+  path: "/blog",
+})
 
 export default function BlogIndexPage() {
   const posts = getAllPosts()

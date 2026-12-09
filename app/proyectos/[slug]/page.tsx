@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 import { CaseLayout } from "@/components/cases/case-layout"
 import { getAllCaseSlugs } from "@/lib/cases"
 import { getCaseBySlug } from "@/lib/compile-case"
-import { getBreadcrumbJsonLd, getPersonAuthorJsonLd } from "@/lib/json-ld"
+import { getBreadcrumbJsonLd, getCaseStudyJsonLd } from "@/lib/json-ld"
 import { absoluteUrl, getSiteUrl } from "@/lib/site"
 
 type PageProps = {
@@ -57,19 +57,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const caseUrl = `${siteUrl}/proyectos/${meta.slug}`
   const image = meta.coverImage ? absoluteUrl(meta.coverImage) : absoluteUrl("/1764558900283.png")
 
-  const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: meta.title,
+  const articleJsonLd = getCaseStudyJsonLd({
+    url: caseUrl,
+    title: meta.title,
     description: meta.description,
-    author: getPersonAuthorJsonLd(),
-    publisher: getPersonAuthorJsonLd(),
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": caseUrl,
-    },
     image,
-  }
+    stack: meta.stack,
+  })
 
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
     { name: "Inicio", path: "/" },

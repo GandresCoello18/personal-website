@@ -1,7 +1,8 @@
 "use client"
 
-import { Github, Linkedin, Youtube, Mail, ExternalLink } from "lucide-react"
+import { ExternalLink, Github, GraduationCap, Linkedin, Mail, Youtube } from "lucide-react"
 import Link from "next/link"
+import { XLogo } from "@/components/icons/x-logo"
 import { TrackedAnchor, TrackedLink } from "@/components/tracked-link"
 import { UmamiEvents } from "@/lib/umami"
 
@@ -30,7 +31,7 @@ export function Footer() {
     },
     {
       icon: Linkedin,
-      href: "https://linkedin.com/in/andrescoellogoyes/",
+      href: "https://www.linkedin.com/in/andrescoellogoyes/",
       label: "LinkedIn",
       network: "linkedin",
     },
@@ -40,6 +41,13 @@ export function Footer() {
       href: "https://www.youtube.com/@andrescoellogoyes",
       label: "Youtube",
       network: "youtube",
+    },
+    { icon: XLogo, href: "https://x.com/acoellogoyes", label: "X", network: "x" },
+    {
+      icon: GraduationCap,
+      href: "https://www.classgap.com/me/andres-coello-web-tech",
+      label: "Classgap",
+      network: "classgap",
     },
   ]
 

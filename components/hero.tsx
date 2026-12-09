@@ -1,11 +1,16 @@
 "use client"
 
 import Image from "next/image"
-import { ArrowRight, Github, Linkedin, Youtube, Mail, Download } from "lucide-react"
+import { ArrowRight, Download, Github, GraduationCap, Linkedin, Mail, Youtube } from "lucide-react"
 import { BlueprintFrame } from "@/components/blueprint-frame"
+import { XLogo } from "@/components/icons/x-logo"
 import { SignatureDiagram } from "@/components/signature-diagram"
 import { TrackedAnchor } from "@/components/tracked-link"
+import { PERSON_SAME_AS } from "@/lib/identity"
 import { UmamiEvents } from "@/lib/umami"
+
+const profileHref = (label: string) =>
+  PERSON_SAME_AS.find((profile) => profile.label === label)?.href ?? ""
 
 const SOCIAL = [
   {
@@ -35,6 +40,20 @@ const SOCIAL = [
     event: UmamiEvents.socialClick,
     data: { network: "youtube", source: "hero" },
     Icon: Youtube,
+  },
+  {
+    href: profileHref("X"),
+    label: "X",
+    event: UmamiEvents.socialClick,
+    data: { network: "x", source: "hero" },
+    Icon: XLogo,
+  },
+  {
+    href: profileHref("Classgap"),
+    label: "Classgap",
+    event: UmamiEvents.socialClick,
+    data: { network: "classgap", source: "hero" },
+    Icon: GraduationCap,
   },
 ] as const
 

@@ -51,12 +51,16 @@ export function getPersonJsonLd() {
     description: PERSON_SCHEMA_DESCRIPTION,
     knowsAbout: [...PERSON_KNOWS_ABOUT],
     areaServed: "Global",
-    offers: [
+    makesOffer: [
       {
         "@type": "Offer",
         name: "Desarrollo backend y arquitectura",
         availability: "https://schema.org/InStock",
         url: `${siteUrl}/#contact`,
+        itemOffered: {
+          "@type": "Service",
+          name: "Desarrollo backend y arquitectura",
+        },
       },
     ],
   }
@@ -87,24 +91,16 @@ export function getWebSiteJsonLd() {
 
 export function getProfilePageJsonLd() {
   const siteUrl = getSiteUrl()
-  const person = getPersonJsonLd()
-  const personNode = Object.fromEntries(
-    Object.entries(person).filter(([key]) => key !== "@context"),
-  )
 
+  // The full Person node is emitted once by the root layout; this page only points at it.
   return {
     "@context": "https://schema.org",
-    "@graph": [
-      personNode,
-      {
-        "@type": "ProfilePage",
-        "@id": `${siteUrl}/sobre-mi#profilepage`,
-        url: `${siteUrl}/sobre-mi`,
-        name: `Sobre ${PERSON_NAME}`,
-        inLanguage: "es",
-        mainEntity: { "@id": getPersonId() },
-      },
-    ],
+    "@type": "ProfilePage",
+    "@id": `${siteUrl}/sobre-mi#profilepage`,
+    url: `${siteUrl}/sobre-mi`,
+    name: `Sobre ${PERSON_NAME}`,
+    inLanguage: "es",
+    mainEntity: { "@id": getPersonId() },
   }
 }
 
@@ -120,5 +116,33 @@ export function getBreadcrumbJsonLd(items: { name: string; path: string }[]) {
       name: item.name,
       item: `${siteUrl}${item.path}`,
     })),
+  }
+}
+
+export function getCaseStudyJsonLd(input: {
+  url: string
+  title: string
+  description: string
+  image: string
+  stack: string[]
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": `${input.url}#casestudy`,
+    name: input.title,
+    headline: input.title,
+    description: input.description,
+    url: input.url,
+    image: input.image,
+    keywords: input.stack.join(", "),
+    inLanguage: "es",
+    author: getPersonAuthorJsonLd(),
+    creator: getPersonAuthorJsonLd(),
+    publisher: getPersonAuthorJsonLd(),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": input.url,
+    },
   }
 }

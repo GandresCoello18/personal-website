@@ -1,21 +1,14 @@
 import type { Metadata } from "next"
 import { VideoCard } from "@/components/VideoCard"
 import { getAllVideos } from "@/lib/videos"
-import { getSiteUrl } from "@/lib/site"
+import { buildPageMetadata } from "@/lib/seo"
 
-const siteUrl = getSiteUrl()
-
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Videos",
+  shareTitle: "Videos | Andrés Coello Goyes",
   description: "Resúmenes y charlas en video sobre desarrollo web, programación y carrera tech.",
-  alternates: { canonical: "/videos" },
-  openGraph: {
-    title: "Videos | Andrés Coello Goyes",
-    description: "Resúmenes y charlas en video sobre desarrollo web, programación y carrera tech.",
-    url: `${siteUrl}/videos`,
-    type: "website",
-  },
-}
+  path: "/videos",
+})
 
 export default function VideosIndexPage() {
   const videos = getAllVideos()

@@ -14,21 +14,14 @@ import {
 } from "@/lib/identity"
 import { getBreadcrumbJsonLd, getProfilePageJsonLd } from "@/lib/json-ld"
 import { MAIN_CONTENT_ID } from "@/lib/nav"
+import { buildPageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Sobre mí",
+  shareTitle: `Sobre ${PERSON_NAME}`,
   description: SITE_DESCRIPTION,
-  alternates: { canonical: "/sobre-mi" },
-  openGraph: {
-    title: `Sobre ${PERSON_NAME}`,
-    description: SITE_DESCRIPTION,
-    url: "/sobre-mi",
-  },
-  twitter: {
-    title: `Sobre ${PERSON_NAME}`,
-    description: SITE_DESCRIPTION,
-  },
-}
+  path: "/sobre-mi",
+})
 
 export default function SobreMiPage() {
   const profileJsonLd = getProfilePageJsonLd()

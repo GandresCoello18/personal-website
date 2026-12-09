@@ -13,6 +13,7 @@ import {
 } from "./identity.ts"
 import {
   getPersonAuthorJsonLd,
+  getCaseStudyJsonLd,
   getPersonJsonLd,
   getProfilePageJsonLd,
   getWebSiteJsonLd,
@@ -52,18 +53,47 @@ describe("Person JSON-LD", () => {
   })
 })
 
+describe("Person offers", () => {
+  it("uses makesOffer with a nested Service, not a top-level offers", () => {
+    const person = getPersonJsonLd() as Record<string, unknown>
+    const offers = person.makesOffer as { "@type": string; itemOffered: { "@type": string } }[]
+
+    assert.equal("offers" in person, false)
+    assert.equal(offers[0]["@type"], "Offer")
+    assert.equal(offers[0].itemOffered["@type"], "Service")
+  })
+})
+
+describe("Case study JSON-LD", () => {
+  it("is a CreativeWork without invented dates", () => {
+    const item = getCaseStudyJsonLd({
+      url: "https://andrescoellog.com/proyectos/tayos",
+      title: "Tayos",
+      description: "Asistente LLM",
+      image: "https://andrescoellog.com/x.png",
+      stack: ["TypeScript", "Gemini"],
+    }) as Record<string, unknown>
+
+    assert.equal(item["@type"], "CreativeWork")
+    assert.equal("datePublished" in item, false)
+    assert.equal(item.keywords, "TypeScript, Gemini")
+  })
+})
+
 describe("ProfilePage JSON-LD", () => {
   it("points /sobre-mi at the same Person node", () => {
     const person = getPersonJsonLd()
     const page = getProfilePageJsonLd()
-    const graph = page["@graph"]
-    const profile = graph.find((node) => node["@type"] === "ProfilePage")
-    const personNode = graph.find((node) => node["@type"] === "Person")
 
-    assert.ok(profile)
-    assert.ok(personNode)
-    assert.equal(profile.url, "https://andrescoellog.com/sobre-mi")
-    assert.equal(profile.mainEntity["@id"], person["@id"])
-    assert.equal(personNode.name, PERSON_NAME)
+    assert.equal(page["@type"], "ProfilePage")
+    assert.equal(page.url, "https://andrescoellog.com/sobre-mi")
+    assert.equal(page.mainEntity["@id"], person["@id"])
+  })
+
+  it("does not repeat the Person node the root layout already emits", () => {
+    const page = getProfilePageJsonLd() as Record<string, unknown>
+
+    assert.equal("@graph" in page, false)
+    assert.notEqual(page["@type"], "Person")
   })
 })

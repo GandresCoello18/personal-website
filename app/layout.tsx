@@ -73,8 +73,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/1764558900283.png",
-        width: 1200,
-        height: 1200,
+        width: 800,
+        height: 800,
         type: "image/png",
         alt: SITE_TITLE_DEFAULT,
       },
@@ -114,6 +114,12 @@ export default function RootLayout({
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={`Blog | ${PERSON_NAME}`}
+          href="/feed.xml"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

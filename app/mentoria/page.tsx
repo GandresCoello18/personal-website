@@ -7,19 +7,17 @@ import { PaymentMethods } from "@/components/payment-methods"
 import { Services } from "@/components/services"
 import { Testimonials } from "@/components/testimonials"
 import { MAIN_CONTENT_ID } from "@/lib/nav"
+import { buildPageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Mentoría y clases",
+  shareTitle: "Mentoría y clases — Andrés Coello Goyes",
   description:
-    "Mentoría 1-on-1 y clases de programación con Andrés Coello Goyes. Backend, web y acompañamiento de carrera. No aparece en el menú principal.",
-  alternates: { canonical: "/mentoria" },
-  openGraph: {
-    title: "Mentoría y clases — Andrés Coello Goyes",
-    description:
-      "Mentoría 1-on-1 y clases de programación: backend, web y acompañamiento de carrera.",
-    url: "/mentoria",
-  },
-}
+    "Mentoría 1-on-1 y clases de programación con Andrés Coello Goyes: backend, web y acompañamiento de carrera.",
+  shareDescription:
+    "Mentoría 1-on-1 y clases de programación: backend, web y acompañamiento de carrera.",
+  path: "/mentoria",
+})
 
 export default function MentoriaPage() {
   return (

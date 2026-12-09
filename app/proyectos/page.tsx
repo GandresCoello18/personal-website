@@ -1,21 +1,14 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { getAllCases } from "@/lib/cases"
-import { getSiteUrl } from "@/lib/site"
+import { buildPageMetadata } from "@/lib/seo"
 
-const siteUrl = getSiteUrl()
-
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Proyectos",
+  shareTitle: "Proyectos | Andrés Coello Goyes",
   description: "Casos de estudio: Tayos, Meniuz y Order Lifecycle.",
-  alternates: { canonical: "/proyectos" },
-  openGraph: {
-    title: "Proyectos | Andrés Coello Goyes",
-    description: "Casos de estudio: Tayos, Meniuz y Order Lifecycle.",
-    url: `${siteUrl}/proyectos`,
-    type: "website",
-  },
-}
+  path: "/proyectos",
+})
 
 export default function ProyectosIndexPage() {
   const cases = getAllCases()
