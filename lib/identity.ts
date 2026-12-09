@@ -29,6 +29,14 @@ export const CV_PDF_PATH = "/pdf/Andres_Coello_Goyes_full_stack_developer_2026.p
 export const SITE_TITLE_DEFAULT = `${PERSON_NAME} — ${PERSON_JOB_TITLE_SHORT}`
 export const SITE_TITLE_TEMPLATE = `%s | ${PERSON_NAME}`
 export const SITE_DESCRIPTION = `${PERSON_NAME}, ${PERSON_JOB_TITLE} en Ecuador. APIs y SaaS en Node.js, TypeScript, NestJS, PostgreSQL, AWS y LLM/RAG.`
+
+/** Home page (<title> and meta description). Name first, backend positioning. */
+export const HOME_TITLE = `${PERSON_NAME} — Backend Engineer | Node.js, APIs y SaaS`
+export const HOME_DESCRIPTION = `${PERSON_NAME}, Backend Engineer en Ecuador con más de ocho años en APIs y plataformas SaaS en Node.js, TypeScript y AWS. Proyectos, artículos y charlas.`
+
+/** /sobre-mi. Distinct from the home: this page is the trajectory (experience, studies, teaching, talks). */
+export const ABOUT_TITLE = `Sobre mí | Trayectoria de ${PERSON_NAME}`
+export const ABOUT_DESCRIPTION = `Trayectoria de ${PERSON_NAME}, Backend Engineer en Ambato, Ecuador: experiencia, formación, docencia en programación, charlas y casos de estudio.`
 export const PERSON_SCHEMA_DESCRIPTION = `${PERSON_JOB_TITLE_SHORT}. APIs y plataformas SaaS en Node.js, TypeScript, NestJS, PostgreSQL, AWS y LLM/RAG.`
 
 export const PERSON_KNOWS_ABOUT = [

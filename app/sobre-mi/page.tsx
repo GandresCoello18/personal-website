@@ -11,18 +11,22 @@ import {
   PERSON_JOB_TITLE,
   PERSON_NAME,
   PERSON_SAME_AS,
-  SITE_DESCRIPTION,
+  ABOUT_DESCRIPTION,
+  ABOUT_TITLE,
 } from "@/lib/identity"
 import { getBreadcrumbJsonLd, getProfilePageJsonLd } from "@/lib/json-ld"
 import { MAIN_CONTENT_ID } from "@/lib/nav"
 import { buildPageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = buildPageMetadata({
+// The root template appends "| Andrés Coello Goyes", so the <title> is set as absolute below.
+const pageMetadata = buildPageMetadata({
   title: "Sobre mí",
-  shareTitle: `Sobre ${PERSON_NAME}`,
-  description: SITE_DESCRIPTION,
+  shareTitle: ABOUT_TITLE,
+  description: ABOUT_DESCRIPTION,
   path: "/sobre-mi",
 })
+
+export const metadata: Metadata = { ...pageMetadata, title: { absolute: ABOUT_TITLE } }
 
 export default function SobreMiPage() {
   const cases = getAllCases()

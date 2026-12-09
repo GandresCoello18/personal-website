@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
 import { Experience } from "@/components/experience"
@@ -10,6 +11,14 @@ import { Footer } from "@/components/footer"
 import { getDevFestEventJsonLd } from "@/lib/events"
 import { getWebSiteJsonLd } from "@/lib/json-ld"
 import { MAIN_CONTENT_ID } from "@/lib/nav"
+import { buildPageMetadata } from "@/lib/seo"
+import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/identity"
+
+export const metadata: Metadata = buildPageMetadata({
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  path: "/",
+})
 
 export default function Home() {
   const webSiteJsonLd = getWebSiteJsonLd()
