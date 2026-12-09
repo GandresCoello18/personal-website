@@ -95,12 +95,9 @@ export function Header() {
           href="/"
           className="flex min-h-11 min-w-0 items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          <img
-            src="/1764558900283.png"
-            alt="Andrés Coello"
-            width={40}
-            height={40}
-            className="size-10 shrink-0 border border-border object-cover object-center"
+          <span
+            aria-hidden="true"
+            className="block h-11 w-8 shrink-0 bg-foreground [mask-image:url(/avatar-lines-nav.svg)] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]"
           />
           <span className="truncate text-base font-bold text-foreground sm:text-lg">
             Andrés Coello
