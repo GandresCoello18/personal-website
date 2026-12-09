@@ -1,3 +1,4 @@
+import { toSchemaDateTime } from "@/lib/schema-date"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { VideoLayout } from "@/components/VideoLayout"
@@ -63,7 +64,7 @@ export default async function VideoDetailPage({ params }: PageProps) {
     "@type": "VideoObject",
     name: meta.title,
     description: meta.description,
-    uploadDate: meta.date,
+    uploadDate: toSchemaDateTime(meta.date),
     thumbnailUrl,
     embedUrl: `https://www.youtube-nocookie.com/embed/${meta.youtubeId}${
       meta.youtubeStart ? `?start=${meta.youtubeStart}` : ""

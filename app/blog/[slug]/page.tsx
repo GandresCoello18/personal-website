@@ -1,3 +1,4 @@
+import { toSchemaDateTime } from "@/lib/schema-date"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { BlogLayout } from "@/components/BlogLayout"
@@ -67,8 +68,8 @@ export default async function BlogPostPage({ params }: PageProps) {
     "@type": "BlogPosting",
     headline: meta.title,
     description: meta.description,
-    datePublished: meta.date,
-    dateModified: meta.date,
+    datePublished: toSchemaDateTime(meta.date),
+    dateModified: toSchemaDateTime(meta.date),
     articleSection: meta.tags[0],
     keywords: meta.tags.join(", "),
     author: getPersonAuthorJsonLd(),
