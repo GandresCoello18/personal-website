@@ -41,7 +41,7 @@ El alta de restaurantes se automatizó con web scraping integrado con Google Map
 
 El MVP estuvo en Railway. Con un producto más maduro y usuarios reales, el backend corre en AWS (EC2), con más capacidad de cómputo. El backoffice y el frontend web (Next.js) están en Vercel.
 
-La API es GraphQL sobre Express: un monolito modular en EC2. En la misma instancia corren MySQL, Redis y Qdrant (Docker) para datos, caché y RAG + OCR. La web, el backoffice y la app móvil hablan con esa API.
+La API es GraphQL sobre Express: un monolito modular en EC2. En la misma instancia corren MySQL, Redis y Qdrant (Docker) para datos, caché y RAG + OCR. El diseño del asistente con RAG está en [RAG multi-tenant con Gemini y Qdrant](/blog/rag-multi-tenant-gemini-qdrant). La web, el backoffice y la app móvil hablan con esa API.
 
 ## Resultados
 

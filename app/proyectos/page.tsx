@@ -31,6 +31,9 @@ export default function ProyectosIndexPage() {
             >
               <span className="font-medium text-foreground">{item.title}</span>
               <span className="text-sm text-muted-foreground">{item.summary}</span>
+              <span className="font-mono text-xs text-muted-foreground">
+                {item.role} · {item.period}
+              </span>
             </Link>
           </li>
         ))}

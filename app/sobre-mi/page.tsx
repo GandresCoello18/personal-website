@@ -4,6 +4,7 @@ import Link from "next/link"
 import { BlueprintFrame } from "@/components/blueprint-frame"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
+import { getAllCases } from "@/lib/cases"
 import { ABOUT_FACTS, ABOUT_PARAGRAPHS, PLATZI_CERTIFICATIONS } from "@/lib/about"
 import {
   CV_PDF_PATH,
@@ -24,6 +25,7 @@ export const metadata: Metadata = buildPageMetadata({
 })
 
 export default function SobreMiPage() {
+  const cases = getAllCases()
   const profileJsonLd = getProfilePageJsonLd()
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
     { name: "Inicio", path: "/" },
@@ -100,6 +102,41 @@ export default function SobreMiPage() {
                 ))}
               </dl>
             </BlueprintFrame>
+          </div>
+        </section>
+
+        <section
+          className="border-t border-border px-4 py-16 sm:px-6 md:py-20 lg:px-8"
+          aria-labelledby="casos-heading"
+        >
+          <div className="mx-auto max-w-6xl">
+            <h2
+              id="casos-heading"
+              className="text-2xl font-medium tracking-[-0.02em] text-foreground md:text-3xl"
+            >
+              Casos de estudio
+            </h2>
+            <ul className="mt-8 divide-y divide-border border-y border-border">
+              {cases.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    href={`/proyectos/${item.slug}`}
+                    className="flex min-h-11 flex-col gap-1 py-5 hover:text-foreground"
+                  >
+                    <span className="font-medium text-foreground">{item.title}</span>
+                    <span className="text-sm text-muted-foreground">{item.summary}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-muted-foreground">
+              <Link
+                href="/proyectos"
+                className="text-foreground underline decoration-accent underline-offset-4"
+              >
+                Ver todos los proyectos
+              </Link>
+            </p>
           </div>
         </section>
 

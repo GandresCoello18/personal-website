@@ -236,7 +236,7 @@ export async function generateReport(userId: string) {
 
 Los valores de `max` y del límite son de ejemplo. Los reales dependen de cuántas conexiones aguanta tu base de datos y de cuántas instancias tienes corriendo, porque cada instancia abre su propio pool.
 
-Si los reportes de verdad son pesados, lo mejor es sacarlos del proceso de la API. Una cola como BullMQ con un worker separado hace que la API solo encole el trabajo y responda rápido.
+Si los reportes de verdad son pesados, lo mejor es sacarlos del proceso de la API. Una cola como BullMQ con un worker separado hace que la API solo encole el trabajo y responda rápido. Un ejemplo con BullMQ, Redis y servicios que reaccionan a eventos está en el [caso de estudio de Order Lifecycle](/proyectos/order-lifecycle).
 
 ### Cómo se combina con lo anterior
 

@@ -3,7 +3,8 @@ import { notFound } from "next/navigation"
 import { BlogLayout } from "@/components/BlogLayout"
 import { getBreadcrumbJsonLd, getPersonAuthorJsonLd } from "@/lib/json-ld"
 import { DEVFEST_POST_SLUG, getDevFestEventJsonLd, getDevFestPostRelations } from "@/lib/events"
-import { getAllSlugs, getPostBySlug } from "@/lib/mdx"
+import { getAllPosts, getAllSlugs, getPostBySlug } from "@/lib/mdx"
+import { pickRelated } from "@/lib/related-posts"
 import { absoluteUrl, getSiteUrl } from "@/lib/site"
 
 type PageProps = {
@@ -55,6 +56,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) notFound()
 
   const { meta, headings, content } = post
+  const related = pickRelated(meta, getAllPosts())
   const postUrl = `${siteUrl}/blog/${meta.slug}`
   const coverImage = meta.coverImage
     ? absoluteUrl(meta.coverImage)
@@ -103,7 +105,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <main id="contenido-principal" className="py-12 sm:py-16">
-        <BlogLayout meta={meta} headings={headings}>
+        <BlogLayout meta={meta} headings={headings} related={related}>
           {content}
         </BlogLayout>
       </main>

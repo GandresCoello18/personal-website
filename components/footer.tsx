@@ -16,6 +16,7 @@ export function Footer() {
     ],
     recursos: [
       { label: "Sobre mí", href: "/sobre-mi" },
+      { label: "Proyectos", href: "/proyectos" },
       { label: "Blog", href: "/blog" },
       { label: "Videos", href: "/videos" },
       { label: "Mentoría", href: "/mentoria" },

@@ -74,7 +74,7 @@ export function Services() {
     <section id="services" className="bg-background px-4 py-16 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-16 space-y-4 text-center">
-          <h2 className="section-title">Mentoría y clases de programación</h2>
+          <h1 className="section-title">Mentoría y clases de programación</h1>
           <p className="section-subtitle mx-auto max-w-3xl">
             Clases y mentoría 1 a 1 de backend y web.
           </p>

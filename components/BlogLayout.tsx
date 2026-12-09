@@ -6,15 +6,17 @@ import { Badge } from "@/components/ui/badge"
 import type { BlogPostMeta } from "@/lib/mdx"
 import { BlogContent } from "@/components/BlogContent"
 import { TableOfContents } from "@/components/TableOfContents"
+import { RelatedPosts } from "@/components/related-posts"
 import type { TocHeading } from "@/lib/mdx"
 
 type BlogLayoutProps = {
   meta: BlogPostMeta
   headings: TocHeading[]
+  related?: BlogPostMeta[]
   children: ReactNode
 }
 
-export function BlogLayout({ meta, headings, children }: BlogLayoutProps) {
+export function BlogLayout({ meta, headings, related = [], children }: BlogLayoutProps) {
   const published = format(new Date(meta.date), "d MMMM yyyy", { locale: es })
   const showToc = headings.length >= 2
 
@@ -60,6 +62,8 @@ export function BlogLayout({ meta, headings, children }: BlogLayoutProps) {
         <BlogContent>{children}</BlogContent>
         {showToc ? <TableOfContents headings={headings} /> : null}
       </div>
+
+      <RelatedPosts posts={related} />
     </article>
   )
 }

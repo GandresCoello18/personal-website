@@ -1,6 +1,8 @@
 import { CompactProjectRow } from "@/components/compact-project-row"
 import { FeaturedProjectCard } from "@/components/featured-project-card"
+import { TrackedLink } from "@/components/tracked-link"
 import { getCompactProjects, getFeaturedProjects } from "@/lib/projects"
+import { UmamiEvents } from "@/lib/umami"
 
 export function Projects() {
   const featured = getFeaturedProjects()
@@ -21,6 +23,19 @@ export function Projects() {
             <FeaturedProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>
+
+        <p className="mb-16 text-base text-muted-foreground">
+          Cómo se diseñó cada sistema, con decisiones y arquitectura, en los{" "}
+          <TrackedLink
+            href="/proyectos"
+            event={UmamiEvents.showAllProjects}
+            eventData={{ source: "home-cases" }}
+            className="text-foreground underline decoration-accent underline-offset-4"
+          >
+            casos de estudio de Tayos, Meniuz y Order Lifecycle
+          </TrackedLink>
+          .
+        </p>
 
         <div>
           <h3 className="mb-6 text-xl font-medium tracking-[-0.02em] text-foreground">

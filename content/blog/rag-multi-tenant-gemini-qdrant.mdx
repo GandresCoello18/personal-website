@@ -28,7 +28,7 @@ Si quieres seguir a la comunidad: su [página oficial](https://gdg.community.dev
 
 «Quiero algo picante y barato» no es un título pintoresco por pintoresco. Es lo que alguien le escribe a un asistente de comida. Y la IA tiene que contestar con platos que existen de verdad, se pueden pedir ahora y tienen el precio real. No con un menú inventado, dicho con toda la seguridad del mundo.
 
-El caso real de la charla fue [Meniuz AI](https://www.meniuz.com/meniuz-ai/): el asistente de Meniuz, una plataforma de menú digital para restaurantes aquí en Ecuador. Le cuentas tu antojo, tu presupuesto, la ocasión y dónde estás, y te devuelve platos o locales reales, en tarjetas con foto, precio, negocio y distancia.
+El caso real de la charla fue [Meniuz AI](https://www.meniuz.com/meniuz-ai/): el asistente de Meniuz, una plataforma de menú digital para restaurantes aquí en Ecuador (cómo está montado el resto del sistema lo cuento en el [caso de estudio de Meniuz](/proyectos/meniuz)). Le cuentas tu antojo, tu presupuesto, la ocasión y dónde estás, y te devuelve platos o locales reales, en tarjetas con foto, precio, negocio y distancia.
 
 Abajo voy por las diapositivas de la charla —las pantallas que usé para explicar el flujo— y dejo también [la presentación completa](https://docs.google.com/presentation/d/1zuf6UUiGX4uW3LgDDZfsPJdxQCShzxPoAA34s1rQTKY/edit).
 
@@ -36,7 +36,7 @@ Abajo voy por las diapositivas de la charla —las pantallas que usé para expli
 
 ![Diapositiva: una pregunta de algo picante y barato se busca solo en el menú del Local A, con los menús de otros locales cerrados con candado](/blog/rag-multi-tenant-gemini-qdrant/slides/01-rag-multi-tenant.webp)
 
-RAG es Retrieval-Augmented Generation, o en cristiano: **buscar y después generar**. El bot no contesta de memoria. Primero mira tus datos reales y recién ahí arma la respuesta con lo que encontró. Es como dar un examen a libro abierto.
+RAG es Retrieval-Augmented Generation, o en cristiano: **buscar y después generar**. Si quieres la base de embeddings y búsqueda semántica, la expliqué antes en [Cuando las apps entienden lo que preguntas](/blog/embeddings-busqueda-semantica-llm-qdrant), con su [resumen en video](/videos/embeddings-busqueda-semantica-llm-qdrant). El bot no contesta de memoria. Primero mira tus datos reales y recién ahí arma la respuesta con lo que encontró. Es como dar un examen a libro abierto.
 
 En Meniuz AI se ve así: alguien escribe «quiero algo picante y barato». No le pedimos a Gemini que se acuerde de qué restaurantes hay en Santo Domingo, porque no tiene cómo saberlo y lo inventaría. Primero buscamos en los menús que los restaurantes cargaron: platos, descripciones, precios. Antes de mostrar algo, confirmamos en la base real que el plato existe, que se puede pedir y que el local está abierto ahorita. Recién entonces Gemini redacta, con una regla fija: recomendar solo lo encontrado, sin inventar restaurantes, platos, precios ni ingredientes.
 
