@@ -1,0 +1,63 @@
+---
+title: "CI/CD en Meniuz: de 40 a 12 minutos por push con AWS CodeBuild como runner"
+description: "Cómo en Meniuz pasamos el cómputo de nuestro CI/CD de GitHub Actions a AWS CodeBuild como runner, y cada push bajó de 35–40 minutos a unos 10–12."
+date: "2026-12-09"
+tags: ["ci-cd", "github-actions", "aws", "codebuild", "devops", "docker", "testing"]
+coverImage: "/blog/cicd-meniuz-github-actions-codebuild/de-40-a-12-minutos.png"
+---
+
+En Meniuz tenemos un pipeline de integración y despliegue continuo que revisa cada cambio antes de que llegue a producción. Durante un tiempo funcionó bien. El problema apareció cuando el producto empezó a crecer: cada push tardaba cada vez más, hasta llegar a 35 o 40 minutos.
+
+Este artículo cuenta qué pasaba, qué opciones teníamos y por qué terminamos moviendo el cómputo a AWS CodeBuild, un cambio pequeño que nos bajó cada push a unos 10 o 12 minutos.
+
+## Qué hace nuestro pipeline
+
+Cada vez que alguien hace push, el pipeline corre una serie de pasos básicos pero necesarios:
+
+- Lint y formato, con ESLint, Prettier y Husky.
+- Compilación del proyecto.
+- Verificaciones y conexiones a algunos servicios de los que depende la aplicación.
+- Tests unitarios, para las funciones.
+- Tests de integración, para endpoints y para queries y mutations, porque usamos tanto una API REST como GraphQL.
+
+Los tests son la parte que nos da la seguridad mínima de que lo que vamos a desplegar funciona. Si todo pasa, el pipeline construye la imagen de Docker, la sube y después despliega en Amazon.
+
+## El problema: pushes que se pisaban
+
+Mientras más funcionalidades creábamos y probábamos, más recursos de cómputo consumía cada ejecución. Llegó un punto en que un push tardaba entre 35 y 40 minutos.
+
+Además, en algunos momentos hacíamos dos o tres pushes seguidos. Como cada ejecución tardaba tanto, la anterior ni siquiera había terminado cuando ya empezaba la siguiente. Se acumulaban ejecuciones corriendo al mismo tiempo, gastando cómputo.
+
+A eso se sumaba otra cosa: en cada push se volvían a correr todos los tests, también los de partes del código que no se habían tocado.
+
+## Las opciones que vimos
+
+Había al menos dos mejoras claras sobre la mesa:
+
+- **Cancelar la ejecución anterior.** Si llega un push nuevo sobre la misma rama, la ejecución anterior ya no aporta mucho, porque el código cambió. Cancelarla y correr solo la última ahorra tiempo y cómputo.
+- **Correr solo los tests afectados.** En lugar de ejecutar toda la suite, ejecutar solo los tests relacionados con lo que cambió.
+
+Las identificamos, pero todavía no las hemos aplicado. La que sí aplicamos fue otra, y tenía que ver con dónde se ejecuta el pipeline.
+
+## La decisión: GitHub Actions orquesta, CodeBuild ejecuta
+
+Lo que hicimos fue sacar el cómputo de GitHub Actions y moverlo a AWS CodeBuild. CodeBuild es un servicio de Amazon que levanta el entorno de ejecución solo mientras lo necesitas y lo apaga cuando termina.
+
+Lo importante es que GitHub Actions no desapareció. Sigue recibiendo el push y sigue definiendo los trabajos. Lo que cambia es la máquina donde esos trabajos corren: ahora es un runner de CodeBuild. En el workflow hubo que ajustar algunas cosas, pero la lógica del pipeline se mantuvo.
+
+Este cambio también fue viable por algo práctico: contamos con créditos de AWS gracias al apoyo de AWS Startups al crecimiento de Meniuz. Para un equipo pequeño, eso pesa en la decisión tanto como lo técnico.
+
+## El resultado
+
+Ahora cada push tarda alrededor de 10 o 12 minutos, frente a los 35 o 40 de antes. Es una gran diferencia, sobre todo en los días en que hacemos varios pushes seguidos.
+
+## Lo que sigue
+
+El siguiente paso es agregar la cancelación de ejecuciones anteriores, para que cuando lleguen varios pushes seguidos solo corra el último. También queda pendiente revisar si conviene ejecutar solo los tests afectados por cada cambio.
+
+## Lo que me llevo
+
+- Un pipeline lento no siempre se arregla cambiando el pipeline. A veces basta con cambiar dónde se ejecuta.
+- Separar quién orquesta de quién ejecuta permite aprovechar otra infraestructura sin reescribir todo.
+- Medir el tiempo de cada push deja ver el problema antes de que se vuelva costumbre esperar 40 minutos.
+- Las decisiones técnicas también dependen de los recursos disponibles, como los créditos de la nube.
