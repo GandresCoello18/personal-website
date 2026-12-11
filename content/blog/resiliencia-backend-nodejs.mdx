@@ -189,6 +189,10 @@ Otra opción es un modo de solo lectura. Si la base de datos principal tiene pro
   height="1350"
 />
 
+### ¿Qué es un bulkhead?
+
+Un bulkhead es un patrón de resiliencia que separa los recursos de un sistema (pools de conexiones, colas, workers, instancias) por tipo de trabajo o por dependencia. Así, si una parte se satura o se pone lenta, el daño queda dentro de su compartimento y el resto sigue funcionando.
+
 ### Por qué importa
 
 Varios usuarios piden a la vez un reporte en PDF de todo el año. Cada uno tarda un buen rato y ocupa una conexión a la base de datos mientras se genera. Al poco tiempo el pool está lleno de reportes, y cuando alguien intenta iniciar sesión o pagar se queda esperando una conexión que no se libera.

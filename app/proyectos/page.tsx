@@ -6,7 +6,8 @@ import { buildPageMetadata } from "@/lib/seo"
 export const metadata: Metadata = buildPageMetadata({
   title: "Proyectos",
   shareTitle: "Proyectos | Andrés Coello Goyes",
-  description: "Casos de estudio: Tayos, Meniuz y Order Lifecycle.",
+  description:
+    "Casos de estudio de backend de Andrés Coello Goyes: Tayos (asistente LLM y RAG sobre Odoo), Meniuz (SaaS multi-tenant) y Order Lifecycle (microservicios con eventos).",
   path: "/proyectos",
 })
 

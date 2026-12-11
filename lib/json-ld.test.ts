@@ -28,7 +28,10 @@ describe("Person JSON-LD", () => {
     assert.equal(person.givenName, PERSON_GIVEN_NAME)
     assert.equal(person.familyName, PERSON_FAMILY_NAME)
     assert.equal(person.jobTitle, PERSON_JOB_TITLE)
-    assert.equal(person.worksFor.name, PERSON_WORKS_FOR)
+    assert.deepEqual(
+      person.worksFor.map((organization) => organization.name),
+      PERSON_WORKS_FOR.map((organization) => organization.name),
+    )
     assert.equal(person.address.addressLocality, PERSON_LOCALITY)
     assert.equal(person.address.addressCountry, "EC")
     assert.equal(person.alumniOf.name, PERSON_ALUMNI_OF)
@@ -38,7 +41,16 @@ describe("Person JSON-LD", () => {
       PERSON_SAME_AS.map((profile) => profile.href),
     )
     assert.ok(person.sameAs.includes("https://x.com/acoellogoyes"))
-    assert.ok(person.sameAs.includes("https://www.classgap.com/me/andres-coello-web-tech"))
+    assert.ok(person.sameAs.includes("https://www.classgap.com/es/tutor/andres-coello-web-tech"))
+  })
+
+  it("lists DevLokos and Meniuz as employers and leaves Artemis out", () => {
+    const person = getPersonJsonLd()
+    const names = person.worksFor.map((organization) => organization.name)
+
+    assert.deepEqual(names, ["DevLokos", "Meniuz"])
+    assert.ok(person.worksFor.every((organization) => organization["@type"] === "Organization"))
+    assert.equal(JSON.stringify(person).includes("Artemis"), false)
   })
 
   it("reuses the person @id as author and website publisher", () => {

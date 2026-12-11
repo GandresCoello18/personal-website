@@ -27,21 +27,21 @@ Hace falta un punto de entrada único autenticado y servicios que reaccionen a u
 
 ## Decisiones
 
-Lo que el README y el código documentan como elegido:
+Lo que se eligió:
 
 - Un API Gateway como único puerto al exterior. Valida JWT y reenvía a auth-service y order-service.
 - Comunicación interna por eventos en colas BullMQ (`order`, `inventory`, `payment`, `notification`) sobre Redis compartido.
-- Contratos de eventos en la librería `event-contracts` (`OrderCreated`, `InventoryReserved` / `InventoryReservationFailed`, `PaymentCompleted` / `PaymentFailed`, `OrderConfirmed` / `OrderCancelled`).
+- Contratos de eventos compartidos entre los servicios (`OrderCreated`, `InventoryReserved` / `InventoryReservationFailed`, `PaymentCompleted` / `PaymentFailed`, `OrderConfirmed` / `OrderCancelled`).
 - PostgreSQL por servicio: `auth_db` (usuarios) y `order_db` (órdenes).
-- Autenticación email + password con JWT firmado. El README anota que no hay OAuth ni refresh tokens por ahora.
+- Autenticación email + password con JWT firmado. Por ahora no hay OAuth ni refresh tokens.
 
-<DraftSection question="¿Qué se descartó frente a un monolito, llamadas HTTP síncronas entre servicios, Kafka u otra cola, y por qué? El README documenta lo elegido, no lo descartado." />
+<DraftSection question="¿Qué se descartó frente a un monolito, llamadas HTTP síncronas entre servicios, Kafka u otra cola, y por qué? Está documentado lo elegido, no lo descartado." />
 
 ## Arquitectura
 
 <OrderLifecycleArchitecture />
 
-Flujo documentado:
+Flujo:
 
 1. El usuario crea una orden con `POST /orders` y JWT.
 2. `order-service` guarda la orden en estado `PENDING` y emite `OrderCreated`.

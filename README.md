@@ -1,6 +1,6 @@
 # Portafolio Personal - Andres Coello
 
-Portafolio de **Andrés Coello Goyes — Backend Engineer**. APIs y plataformas SaaS en Node.js, TypeScript, NestJS, PostgreSQL, AWS y LLM/RAG.
+Portafolio de **Andrés Coello Goyes — Backend Software Engineer**. APIs y plataformas SaaS en Node.js, TypeScript, NestJS, PostgreSQL, AWS y LLM/RAG.
 
 <img width="1005" height="483" alt="image" src="https://github.com/user-attachments/assets/61131f8e-cf87-44bd-b92a-4e7a324bba9f" />
 

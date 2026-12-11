@@ -68,7 +68,8 @@ export function Footer() {
               <span className="font-bold text-foreground">Andrés Coello</span>
             </Link>
             <p className="text-sm text-muted-foreground mb-6">
-              Backend Engineer. APIs y plataformas SaaS en Node.js, TypeScript, NestJS y AWS.
+              Backend Software Engineer. APIs y plataformas SaaS en Node.js, TypeScript, NestJS y
+              AWS.
             </p>
             <div className="flex gap-3">
               {social.map((item) => {

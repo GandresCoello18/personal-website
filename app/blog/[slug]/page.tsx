@@ -6,6 +6,7 @@ import { getBreadcrumbJsonLd, getPersonAuthorJsonLd } from "@/lib/json-ld"
 import { DEVFEST_POST_SLUG, getDevFestEventJsonLd, getDevFestPostRelations } from "@/lib/events"
 import { getAllPosts, getAllSlugs, getPostBySlug } from "@/lib/mdx"
 import { pickRelated } from "@/lib/related-posts"
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo"
 import { absoluteUrl, getSiteUrl } from "@/lib/site"
 
 type PageProps = {
@@ -27,7 +28,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const { meta } = post
   const url = `${siteUrl}/blog/${meta.slug}`
-  const ogImage = meta.coverImage ? absoluteUrl(meta.coverImage) : absoluteUrl("/1764558900283.png")
+  const ogImage = meta.coverImage
+    ? absoluteUrl(meta.coverImage)
+    : absoluteUrl(DEFAULT_SHARE_IMAGE.url)
 
   return {
     title: meta.title,
@@ -61,7 +64,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   const postUrl = `${siteUrl}/blog/${meta.slug}`
   const coverImage = meta.coverImage
     ? absoluteUrl(meta.coverImage)
-    : absoluteUrl("/1764558900283.png")
+    : absoluteUrl(DEFAULT_SHARE_IMAGE.url)
 
   const articleJsonLd = {
     "@context": "https://schema.org",

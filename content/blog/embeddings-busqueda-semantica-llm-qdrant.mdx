@@ -46,7 +46,13 @@ Un buen producto mezcla ambas. Exactitud donde duele equivocarse; significado do
 
 ---
 
-## Qdrant no es “una columna de vectores”
+## ¿Qué es Qdrant y para qué sirve?
+
+Qdrant es una base de datos vectorial: guarda embeddings (la representación numérica del significado de un texto) y permite buscar los más cercanos a una consulta. Sirve para la búsqueda semántica y, sobre todo, para el paso de recuperación de un RAG: traer los fragmentos de documentación que más se parecen a la pregunta para que el LLM responda con ese contexto.
+
+En el asistente automotriz de este artículo, Qdrant es la pieza que encuentra los fragmentos técnicos correctos antes de que Gemini redacte la respuesta.
+
+### Qdrant no es “una columna de vectores”
 
 Muchas bases mixtas pueden almacenar embeddings. **Qdrant** está diseñada para ser **vectorial de verdad**: indexar, buscar y recuperar por similitud como operación central.
 

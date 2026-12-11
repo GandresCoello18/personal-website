@@ -1,11 +1,14 @@
 import type { Metadata } from "next"
-import { PERSON_JOB_TITLE_SHORT, PERSON_NAME } from "./identity.ts"
+import { PERSON_JOB_TITLE, PERSON_NAME } from "./identity.ts"
 
-/** Default share image: public/1764558900283.png is 800×800. */
+/**
+ * Default share image for Open Graph and X (summary_large_image): 1200×630 with the name and
+ * title. Kept apart from public/1764558900283.png, which is the square favicon and profile image.
+ */
 export const DEFAULT_SHARE_IMAGE = {
-  url: "/1764558900283.png",
-  width: 800,
-  height: 800,
+  url: "/og-andres-coello-goyes.png",
+  width: 1200,
+  height: 630,
   type: "image/png",
 } as const
 
@@ -35,7 +38,7 @@ export function buildPageMetadata({
 }: PageMetadataInput): Metadata {
   const previewTitle = shareTitle ?? title
   const previewDescription = shareDescription ?? description
-  const alt = `${PERSON_NAME}, ${PERSON_JOB_TITLE_SHORT}`
+  const alt = `${PERSON_NAME}, ${PERSON_JOB_TITLE}`
 
   return {
     title,

@@ -21,7 +21,7 @@ export function getApplicationEmailTemplate({
   linkedin,
   github,
   portfolio,
-  title = "Backend Engineer",
+  title = "Backend Software Engineer",
 }: ApplicationEmailParams) {
   const formattedBody = formatBody(body)
   const phoneLine = phone

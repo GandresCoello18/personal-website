@@ -31,10 +31,10 @@ export function getPersonJsonLd() {
     givenName: PERSON_GIVEN_NAME,
     familyName: PERSON_FAMILY_NAME,
     jobTitle: PERSON_JOB_TITLE,
-    worksFor: {
+    worksFor: PERSON_WORKS_FOR.map((organization) => ({
       "@type": "Organization",
-      name: PERSON_WORKS_FOR,
-    },
+      ...organization,
+    })),
     address: {
       "@type": "PostalAddress",
       addressLocality: PERSON_LOCALITY,

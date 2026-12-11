@@ -32,6 +32,10 @@ Se descartó crear una base de datos propia y migrar los datos: gran parte de la
 
 Odoo sigue como fuente de verdad. Delante, una API REST en Fastify y el BFF sirven a la app (React Native/Expo) y a la web (Next.js). El sistema escucha los cambios de Odoo con webhooks: ventas, cotizaciones, notas de crédito y devoluciones. El BFF adapta solo lo que cada cliente necesita. La app está en App Store y Google Play. Los despliegues cubren Railway, Render y DigitalOcean.
 
+### ¿Qué es un BFF?
+
+BFF significa _backend for frontend_: una capa de servidor pensada para un cliente concreto, que recibe las llamadas de la app o de la web y adapta lo que devuelve el sistema de fondo a lo que esa pantalla necesita. En Tayos el BFF va delante de Odoo. Así la app móvil y la web piden solo lo que usan, y Odoo sigue como fuente de verdad sin migrar datos ni exponer su modelo completo.
+
 ## Arquitectura
 
 <TayosArchitecture />

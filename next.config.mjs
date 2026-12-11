@@ -5,7 +5,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: "/servicios", destination: "/mentoria", permanent: false },
+      { source: "/servicios", destination: "/mentoria", permanent: true },
       {
         source: "/blog/developer-and-cto",
         destination: "/blog/de-desarrollador-a-lider-tecnico",

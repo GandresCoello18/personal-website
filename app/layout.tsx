@@ -12,6 +12,7 @@ import {
   SITE_TITLE_TEMPLATE,
 } from "@/lib/identity"
 import { getPersonJsonLd } from "@/lib/json-ld"
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo"
 import { getSiteUrl, getSiteUrlObject } from "@/lib/site"
 import { getSiteVerification } from "@/lib/site-verification"
 import "./globals.css"
@@ -72,10 +73,7 @@ export const metadata: Metadata = {
     siteName: PERSON_NAME,
     images: [
       {
-        url: "/1764558900283.png",
-        width: 800,
-        height: 800,
-        type: "image/png",
+        ...DEFAULT_SHARE_IMAGE,
         alt: SITE_TITLE_DEFAULT,
       },
     ],
@@ -85,7 +83,7 @@ export const metadata: Metadata = {
     title: SITE_TITLE_DEFAULT,
     description: SITE_DESCRIPTION,
     creator: "@acoellogoyes",
-    images: ["/1764558900283.png"],
+    images: [{ url: DEFAULT_SHARE_IMAGE.url, alt: SITE_TITLE_DEFAULT }],
   },
   robots: {
     index: true,

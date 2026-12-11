@@ -63,7 +63,7 @@ function ProfileLockup() {
       <BlueprintFrame className="size-[4.5rem] shrink-0 overflow-hidden sm:size-24 md:size-[10.75rem]">
         <Image
           src="/profile.jpeg"
-          alt="Andrés Coello Goyes, Backend Engineer"
+          alt="Andrés Coello Goyes, Backend Software Engineer"
           width={192}
           height={192}
           className="aspect-square size-full object-cover object-top"
@@ -73,7 +73,9 @@ function ProfileLockup() {
       <div className="min-w-0 pt-1 md:pt-0">
         <h1 className="text-balance text-3xl font-medium tracking-[-0.02em] text-foreground md:text-4xl lg:text-[2.75rem] lg:leading-tight">
           Andrés Coello Goyes
-          <span className="mt-1 block font-medium text-foreground">Backend Engineer</span>
+          <span className="mt-2 block text-lg font-normal tracking-normal text-foreground md:text-xl">
+            Backend Software Engineer
+          </span>
         </h1>
       </div>
     </div>

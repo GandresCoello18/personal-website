@@ -1,6 +1,6 @@
 # Career facts — Andrés Coello (fuente de verdad para años)
 
-Título público: **Backend Engineer**. No inventar cargos de origen de empresa ni títulos que no estén en este archivo.
+Título público: **Backend Software Engineer**. No inventar cargos de origen de empresa ni títulos que no estén en este archivo.
 
 Usar ESTE archivo para preguntas de “¿cuántos años…?”. Si el CV muestra fechas posteriores (~2020+ en roles formales), **sigue priorizando este timeline** para experiencia total como desarrollador.
 

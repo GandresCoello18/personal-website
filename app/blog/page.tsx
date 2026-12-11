@@ -6,7 +6,8 @@ import { buildPageMetadata } from "@/lib/seo"
 export const metadata: Metadata = buildPageMetadata({
   title: "Blog",
   shareTitle: "Blog | Andrés Coello Goyes",
-  description: "Artículos sobre desarrollo web, Next.js, APIs y buenas prácticas de software.",
+  description:
+    "Artículos de Andrés Coello Goyes sobre backend con Node.js y TypeScript: resiliencia, RAG con Qdrant y Gemini, CI/CD con AWS CodeBuild y carrera.",
   path: "/blog",
 })
 

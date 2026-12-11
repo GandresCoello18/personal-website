@@ -6,7 +6,8 @@ import { buildPageMetadata } from "@/lib/seo"
 export const metadata: Metadata = buildPageMetadata({
   title: "Videos",
   shareTitle: "Videos | Andrés Coello Goyes",
-  description: "Resúmenes y charlas en video sobre desarrollo web, programación y carrera tech.",
+  description:
+    "Charlas y pitches de Andrés Coello Goyes en video: embeddings y Qdrant, Meniuz, alimentos y tecnología, y su camino hacia el trabajo remoto.",
   path: "/videos",
 })
 

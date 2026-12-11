@@ -1,5 +1,5 @@
 ---
-name: Andrés Coello — Backend Engineer
+name: Andrés Coello — Backend Software Engineer
 description: Plano técnico. Un diagrama isométrico de firma sobre navy, tipografía IBM Plex, un solo acento.
 colors:
   navy: "#0d1d40"
@@ -38,7 +38,7 @@ El sitio se lee como un **plano técnico**: fondo navy, líneas finas, marcas �
 
 **The Blueprint Rule.** La cuadrícula y el diagrama de plano técnico **son la identidad de marca**. No son decoración de relleno. Anti-slop marca “Background Grid” / R-07 como slop cuando el grid no tiene propósito escrito; aquí el propósito está escrito: el plano técnico es el único elemento de firma, el resto de la página permanece en silencio. Esta excepción queda documentada para `.cursor/rules/ui-antislop.mdc` y para `.cursor/skills/antislop-ui`.
 
-Un visitante (recruiter o hiring manager de backend) debe entender en el primer viewport: nombre, rol “Backend Engineer”, y que el trabajo es sistemas (colas, gateways, servicios, Postgres). El diagrama carga esa lectura; el copy no la explica de más.
+Un visitante (recruiter o hiring manager de backend) debe entender en el primer viewport: nombre, rol “Backend Software Engineer”, y que el trabajo es sistemas (colas, gateways, servicios, Postgres). El diagrama carga esa lectura; el copy no la explica de más.
 
 ## Colors
 

@@ -4,6 +4,7 @@ import { CaseLayout } from "@/components/cases/case-layout"
 import { getAllCaseSlugs } from "@/lib/cases"
 import { getCaseBySlug } from "@/lib/compile-case"
 import { getBreadcrumbJsonLd, getCaseStudyJsonLd } from "@/lib/json-ld"
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo"
 import { absoluteUrl, getSiteUrl } from "@/lib/site"
 
 type PageProps = {
@@ -25,7 +26,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const { meta } = item
   const url = `${siteUrl}/proyectos/${meta.slug}`
-  const ogImage = meta.coverImage ? absoluteUrl(meta.coverImage) : absoluteUrl("/1764558900283.png")
+  const ogImage = meta.coverImage
+    ? absoluteUrl(meta.coverImage)
+    : absoluteUrl(DEFAULT_SHARE_IMAGE.url)
 
   return {
     title: meta.title,
@@ -55,7 +58,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
   const { meta, headings, content } = item
   const caseUrl = `${siteUrl}/proyectos/${meta.slug}`
-  const image = meta.coverImage ? absoluteUrl(meta.coverImage) : absoluteUrl("/1764558900283.png")
+  const image = meta.coverImage
+    ? absoluteUrl(meta.coverImage)
+    : absoluteUrl(DEFAULT_SHARE_IMAGE.url)
 
   const articleJsonLd = getCaseStudyJsonLd({
     url: caseUrl,
